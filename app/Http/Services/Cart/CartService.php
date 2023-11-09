@@ -101,7 +101,7 @@ class CartService{
                 }
                 else{
                     $cartItem->update(["quantity" => $request->quantity]);
-                    $result['price'] = $cartItem->first()->productDetail->product->price_sale;
+                    $result['price'] = $cartItem->productDetail->product->price_sale;
                 }
 
                 $cartItems = Auth::user()->cart->cartItems;

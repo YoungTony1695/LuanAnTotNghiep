@@ -1,9 +1,9 @@
 <div class="product-items">
     <div class="product-items-thumbnail">
         <a href="/{{$product->slug}}.html">
-            <img class="product-items-img product-primary-img" src="/{{$product->image_1}}"
+            <img class="product-items-img product-primary-img" src="{{ $product->image_1}}"
                 alt="{{$product->productname}}">
-            <img class="product-items-img product-secondary-img" src="/{{$product->image_2}}"
+            <img class="product-items-img product-secondary-img" src="{{$product->image_2}}"
                 alt="{{$product->productname}}">
         </a>
         <div class="product-badge">

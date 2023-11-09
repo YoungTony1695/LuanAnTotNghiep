@@ -11,7 +11,7 @@
             <div class="breadcrumb-content text-center">
               <h1 class="breadcrumb-content-title text-white">Shop</h1>
               <ul class="breadcrumb-content-menu d-flex justify-content-center mb-0">
-                <li class="breadcrumb-content-menu-items"><a class="text-white" href="index.html">Home</a></li>
+                <li class="breadcrumb-content-menu-items"><a class="text-white" href="/">Home</a></li>
                 <div class="breadcrumb-divider"></div>
                 <li class="breadcrumb-content-menu-items"><span class="text-white">Shop</span></li>
               </ul>
@@ -165,9 +165,9 @@
                                     <div class="product-items product-items-grid d-flex align-items-center ">
                                         <div class="product-items-grid-thumbnail position-relative">
                                             <a href="/{{$product->slug}}.html" class="product-items-link">
-                                                <img class="product-items-img product-primary-img" src="/{{$product->image_1}}"
+                                                <img class="product-items-img product-primary-img" src="{{$product->image_1}}"
                                                     alt="{{$product->productname}}">
-                                                <img class="product-items-img product-secondary-img" src="/{{$product->image_2}}"
+                                                <img class="product-items-img product-secondary-img" src="{{$product->image_2}}"
                                                     alt="{{$product->productname}}">
                                             </a>
                                         </div>

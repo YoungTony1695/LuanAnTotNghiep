@@ -13,8 +13,8 @@ class VNPay
      *
      */
 
-    static $vnp_TmnCode = "LMUSKKV7"; //Mã website tại VNPAY
-    static $vnp_HashSecret = "VXNMVWSBDPPRFTYJEYUEDPGNXZLMYOJY"; //Chuỗi bí mật
+    static $vnp_TmnCode = "W6YEW49O"; //Mã website tại VNPAY
+    static $vnp_HashSecret = "WSBCHHFZBEGYEQNOQHVKLNCGZVHQTHMU"; //Chuỗi bí mật
     static $vnp_Url = "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html";
     static $vnp_Returnurl = "/checkout/vnPayCheck"; //Chú ý cấu hình env('APP_URL') khi sử dụng biến này.
 
@@ -100,3 +100,11 @@ class VNPay
         return $returnData['data']; //chỉ lấy ra $vnp_Url thôi.
     }
 }
+
+
+// Thẻ test
+// Ngân hàng: NCB
+// Số thẻ: 9704198526191432198
+// Tên chủ thẻ: NGUYEN VAN A
+// Ngày phát hành: 07/15
+// Mật khẩu OTP:123456

@@ -30,7 +30,7 @@ class Product extends Model
 
     ];
 
-    public function updateQty($product_id){
+    public static function updateQty($product_id){
         $product = Product::find($product_id);
         $totalQuantity = array_sum(array_column($product->productDetail->toArray(), 'quantity' ));
         $product->quantity = $totalQuantity;

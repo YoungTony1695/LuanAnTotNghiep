@@ -32,7 +32,7 @@
                         <td>#{{$product->id}}</td>
                         <td class="d-flex align-items-center">
                             <div>
-                                <img class="imgProduct" src="{{$product->image_1 
+                                <img class="imgProduct" src="{{$product->image_1
                                 ?? '/storage/uploads/product/no_image.jpg'}}" alt="{{$product->productname}}">
                             </div>
                             <div class="product-content-list">
