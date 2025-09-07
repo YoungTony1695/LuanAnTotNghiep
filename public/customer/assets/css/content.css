@@ -73,3 +73,114 @@
     color: #fff;
     background-color: #ee2761;
 }
+
+/* ========== Review UI – Match theme & keep width ========== */
+.reviews-ui{
+  --primary: #ee2761;          /* màu chủ đạo của theme */
+  --star: #ffb400;             /* vàng sao */
+  --muted: #6b7280;            /* chữ phụ */
+  --ring: #eef2f7;             /* đường viền nhạt */
+  --bg-soft: #fff5f7;          /* nền nhẹ cho reply */
+  --text: #111827;             /* chữ chính */
+  color: var(--text);
+}
+
+/* Tổng thể */
+.reviews-ui .section-title,
+.reviews-ui h5,
+.reviews-ui h6{ margin:0 0 12px; font-weight:600; }
+
+/* Hộp chung */
+.reviews-ui .rv-card{
+  background:#fff;
+  border:1px solid var(--ring);
+  border-radius:12px;
+  padding:16px;
+  box-shadow:0 2px 10px rgba(17,24,39,.04);
+  margin-bottom:14px;
+}
+
+/* Meta (avatar + tên + thời gian + sao) – áp cho hàng đầu mỗi review */
+.reviews-ui .rv-meta{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;
+}
+.reviews-ui .rv-meta-left{ display:flex; align-items:center; gap:10px; min-width:0; }
+.reviews-ui .rv-avatar{
+  width:36px; height:36px; border-radius:50%;
+  background:#f3f4f6; color:#374151; display:grid; place-items:center;
+  font-weight:600; font-size:14px; flex:0 0 auto;
+}
+.reviews-ui .rv-name{ font-weight:600; }
+.reviews-ui .rv-time{ color:var(--muted); font-size:12px; }
+
+/* Sao */
+.reviews-ui .stars{
+  display:inline-flex; gap:2px; font-size:14px; line-height:1;
+}
+.reviews-ui .stars .on{ color:var(--star); }
+.reviews-ui .stars .off{ color:#e5e7eb; }
+
+/* Nội dung review */
+.reviews-ui .rv-body{ font-size:15px; line-height:1.6; }
+
+/* Reply của Admin */
+.reviews-ui .rv-reply{
+  background:var(--bg-soft);
+  border:1px dashed var(--primary);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-top:12px;
+}
+.reviews-ui .rv-reply .rv-reply-title{
+  font-weight:600; color:var(--primary); margin-bottom:6px;
+}
+
+/* Form (chọn sao + textarea + nút) – áp cho khu gửi đánh giá */
+.reviews-ui .rv-form{
+  background:#fff; border:1px solid var(--ring); border-radius:12px;
+  padding:16px; box-shadow:0 2px 10px rgba(17,24,39,.04); margin-bottom:16px;
+}
+.reviews-ui .rv-form .rating-choices{ display:flex; flex-wrap:wrap; gap:14px; margin-bottom:10px; }
+.reviews-ui .rv-form textarea{
+  width:100%; min-height:110px; border:1px solid var(--ring); border-radius:10px;
+  padding:12px 14px; outline:none; transition: box-shadow .15s ease, border-color .15s ease;
+}
+.reviews-ui .rv-form textarea:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(238,39,97,.12);
+}
+.reviews-ui .rv-form .btn-submit{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:42px; padding:0 18px; border-radius:10px; border:1px solid var(--primary);
+  background:var(--primary); color:#fff; font-weight:600; margin-top:10px;
+  transition:transform .06s ease, box-shadow .15s ease;
+}
+.reviews-ui .rv-form .btn-submit:hover{ box-shadow:0 6px 18px rgba(238,39,97,.22); }
+.reviews-ui .rv-form .btn-submit:active{ transform:translateY(1px); }
+
+/* “Đánh giá mới nhất” tiêu đề */
+.reviews-ui .rv-list-title{ font-size:16px; font-weight:700; margin:10px 0; }
+
+/* Điều chỉnh khoảng cách các thẻ sẵn có (không đổi chiều rộng) */
+.reviews-ui .alert,
+.reviews-ui .form-group,
+.reviews-ui .review-item{ margin-bottom:12px; }
+
+/* Phân trang Laravel */
+.reviews-ui .pagination{
+  display:flex; gap:8px; align-items:center; justify-content:flex-start;
+  margin-top:12px;
+}
+.reviews-ui .pagination .page-link{
+  border:1px solid var(--ring); background:#fff; padding:6px 10px; border-radius:8px; color:var(--text);
+}
+.reviews-ui .pagination .active .page-link{
+  background:var(--primary); color:#fff; border-color:var(--primary);
+}
+
+/* Mobile feel */
+@media (max-width: 576px){
+  .reviews-ui .rv-card{ padding:12px; border-radius:10px; }
+  .reviews-ui .rv-form{ padding:12px; }
+  .reviews-ui .rv-meta{ flex-wrap:wrap; gap:8px; }
+}

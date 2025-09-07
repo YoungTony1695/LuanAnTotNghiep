@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Auth\AuthenticationException; // THÊM
 
 class Handler extends ExceptionHandler
 {
@@ -26,9 +27,21 @@ class Handler extends ExceptionHandler
     ];
 
     /**
+     * Return JSON 401 for API requests instead of redirecting to 'login'
+     */
+    protected function unauthenticated($request, AuthenticationException $exception)
+    {
+        // Nếu là API hoặc client mong muốn JSON -> trả JSON 401
+        if ($request->expectsJson() || $request->is('api/*')) {
+            return response()->json(['message' => 'Unauthenticated.'], 401);
+        }
+
+        // Web (browser) -> giữ hành vi cũ
+        return redirect()->guest(route('login'));
+    }
+
+    /**
      * Register the exception handling callbacks for the application.
-     *
-     * @return void
      */
     public function register()
     {

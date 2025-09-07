@@ -438,7 +438,7 @@ Needed for proper display in IE 10-.
     font-family: 'Jost-Regular', sans-serif;
 }
 :root{
-    --pink: #ee2761;
+    --pink: #4f7c9b;
     --white: #fff;
     --grey: #f5f5f5;
     --black1: #222;
@@ -597,7 +597,7 @@ ul{
     padding: 0 15px;
 }
 .account-login-input:focus{
-    border-color: #ee2761;
+    border-color: #080808;
 }
 .account-login-btn{
     width: 30%;
@@ -815,7 +815,7 @@ ul{
 }
 .status.delivered{
     padding: 2px 4px;
-    background-color: #8de02c;
+    background-color: #5ba308;
     color: var(--white);
     border-radius: 4px;
     font-size: 14px;
@@ -823,7 +823,7 @@ ul{
 }
 .status.pending{
     padding: 2px 4px;
-    background-color: #f9ca3f;
+    background-color: #b39513;
     color: var(--white);
     border-radius: 4px;
     font-size: 14px;
@@ -847,7 +847,7 @@ ul{
 }
 .status.inprogress{
     padding: 2px 4px;
-    background-color: #1795ce;
+    background-color: #0f82b8;
     color: var(--white);
     border-radius: 4px;
     font-size: 14px;
@@ -1197,4 +1197,87 @@ input::-webkit-inner-spin-button {
         left: initial;
         color: var(--white);
     }
+    
+}
+
+ .order-summary-card{
+      max-width: 440px;
+      margin-left: auto;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.06);
+      padding: 16px 18px;
+  }
+
+  /* mỗi dòng = 2 cột: label | value (value co giãn theo nội dung và bám phải) */
+  .order-summary-card .row{
+      display: grid;
+      grid-template-columns: 1fr max-content; /* trái 1fr, phải theo nội dung */
+      align-items: center;
+      column-gap: 16px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e5e7eb;
+  }
+  .order-summary-card .row:last-child{
+      border-bottom: none;
+      padding-top: 12px;
+  }
+
+  .order-summary-card .label{
+      font-size: 13px;
+      color: #374151;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums; /* số có độ rộng bằng nhau */
+  }
+
+  .order-summary-card .value{
+      font-weight: 600;
+      color: #111827;
+      text-align: right;                 /* luôn bám phải */
+      min-width: 160px;                  /* đảm bảo cột phải đều nhau */
+      font-variant-numeric: tabular-nums;/* canh thẳng hàng các chữ số */
+  }
+  .order-summary-card .value.negative{ color: #ef4444; }   /* Discount màu đỏ */
+
+  .order-summary-card .total .label{ letter-spacing: .04em; }
+  .order-summary-card .total .value{
+      font-size: 18px;
+      font-weight: 700;
+  }
+
+  /* ------- Generic status badges ------- */
+
+
+.status.primary   { background:hsl(140, 100%, 29%); color:#ffffff; }   /* xanh dương tươi (nếu bạn dùng 'primary') */
+
+/* Box hiển thị ghi chú (Message) – làm nổi bật */
+.order-message-box{
+    background:#fff7ed;                 /* vàng nhạt */
+    border:1px solid #c49e08;           /* viền vàng nhạt */
+    border-radius:10px;
+    padding:10px 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+
+.order-message-box .badge-note{
+    display:inline-block;
+    font-size:12px;
+    font-weight:700;
+    line-height:1;
+    background:#f59e0b;                 /* cam */
+    color:#fff;
+    padding:4px 8px;
+    border-radius:9999px;
+    margin-bottom:6px;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+}
+
+.order-message-box .note-text{
+    color:#7c2d12;                      /* nâu đậm dễ đọc trên nền vàng */
+    white-space:pre-wrap;
+    word-break:break-word;
+    font-weight:600;
 }

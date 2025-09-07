@@ -128,3 +128,7 @@
     margin-top: 40px;
     text-align: center;
 }
+textarea.form-control:focus {
+  border-color: #ff4e74;
+  box-shadow: 0 0 0 2px rgba(255, 78, 116, 0.08);
+}

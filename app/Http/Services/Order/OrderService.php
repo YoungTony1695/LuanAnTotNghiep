@@ -22,7 +22,7 @@ class OrderService{
     public function confirmOrder($request){
         if($request->ajax()){
             $order = Order::find($request->order_id);
-            $order->status = 1;
+            $order->status = 2;
             $order->save();
 
             return true;

@@ -126,14 +126,18 @@
     margin-right: 15px;
     font-family: Jost-Bold;
 }
-.quickview-social-icon{
+.quickview-social-icon {
     height: 30px;
     width: 30px;
     border-radius: 50%;
-    color: #fff;
+    color: #fff;                /* màu icon */
+    background-color: #ee2761;  /* nền hồng */
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
 }
-.quickview-social-icon:hover{
+.quickview-social-icon:hover {
     color: #fff;
     background-color: #061738;
 }

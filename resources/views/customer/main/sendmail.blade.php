@@ -518,243 +518,197 @@
                                   </th>
                                 </tr>
                                 <!-- END SECTION: Order Number And Date -->
-                                <!-- BEGIN SECTION: Products With Pricing -->
-                                <tr id="section-1468271" class="section products_with_pricing">
+                               <!-- BEGIN SECTION: Products With Pricing -->
+      <tr id="section-1468271" class="section products_with_pricing">
 
-                                  <!-- Bold 1 -->
+        @php
+            // ======= TÍNH TOÁN TỔNG TIỀN THEO LOGIC HỆ THỐNG =======
+            $subTotal = 0.0;
+            foreach ($order->orderDetails as $od) {
+                $subTotal += ((int)$od->quantity) * (float)$od->unit_price;
+            }
 
+            $discountPercent = (int)($order->discount ?? 0);
+            $discountAmount  = round($subTotal * $discountPercent / 100, 2);
 
+            $taxBase = max($subTotal - $discountAmount, 0);
+            $vat     = round($taxBase * 0.10, 2);
 
-                                  <!-- end Bold 1 -->
-                                  <th style="mso-line-height-rule: exactly; padding: 13px 52px;" bgcolor="#ffffff">
-                                    <table class="table-inner" cellspacing="0" cellpadding="0" border="0" width="100%"
-                                      style="min-width: 100%;" role="presentation">
-                                      <tbody>
-                                        <tr>
-                                          <th class="product-table" style="mso-line-height-rule: exactly;"
-                                            bgcolor="#ffffff" valign="top">
-                                            <table cellspacing="0" cellpadding="0" border="0" width="100%"
-                                              style="min-width: 100%;" role="presentation">
-                                              <tbody>
-                                                <tr>
-                                                  <th colspan="2" class="product-table-h3-wrapper"
-                                                    style="mso-line-height-rule: exactly;" bgcolor="#ffffff"
-                                                    valign="top">
-                                                    <h3 data-key="1468271_item"
-                                                      style="font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; color: #bdbdbd; font-size: 16px; line-height: 52px; font-weight: 700; text-transform: uppercase; border-bottom-width: 2px; border-bottom-color: #dadada; border-bottom-style: solid; letter-spacing: 1px; margin: 0;"
-                                                      align="left">Items ordered</h3>
-                                                  </th>
-                                                </tr>
+            $shippingProvince = $order->shipping_province ?? null;
+            $shippingFee      = (float)($order->shipping_fee ?? 0);
 
-                                                <!-- Bold 2 -->
+            $grandComputed = $taxBase + $vat + $shippingFee;
+            // nếu DB đã có total_price (server-side), ưu tiên hiển thị theo DB
+            $displayTotal  = ($order->total_price ?? 0) > 0 ? (float)$order->total_price : $grandComputed;
 
+            $money = function ($n) {
+              return '$' . number_format((float) $n, 2);
+          };
+        @endphp
 
+        <th style="mso-line-height-rule: exactly; padding: 13px 52px;" bgcolor="#ffffff">
+          <table class="table-inner" cellspacing="0" cellpadding="0" border="0" width="100%"
+                style="min-width: 100%;" role="presentation">
+            <tbody>
+              <tr>
+                <th class="product-table" style="mso-line-height-rule: exactly;" bgcolor="#ffffff" valign="top">
+                  <table cellspacing="0" cellpadding="0" border="0" width="100%" style="min-width: 100%;" role="presentation">
+                    <tbody>
+                      <tr>
+                        <th colspan="2" class="product-table-h3-wrapper" style="mso-line-height-rule: exactly;" bgcolor="#ffffff" valign="top">
+                          <h3 data-key="1468271_item"
+                              style="font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; color: #bdbdbd; font-size: 16px; line-height: 52px; font-weight: 700; text-transform: uppercase; border-bottom-width: 2px; border-bottom-color: #dadada; border-bottom-style: solid; letter-spacing: 1px; margin: 0;"
+                              align="left">Items ordered</h3>
+                        </th>
+                      </tr>
 
-                                                @foreach($order->orderDetails as $orderDetail)
-                                                <!-- Product Items -->
-                                                <tr class="row-border-bottom">
-                                                  <th class="table-stack product-image-wrapper stack-column-center"
-                                                    width="1"
-                                                    style="mso-line-height-rule: exactly; border-bottom-width: 2px; border-bottom-color: #dadada; border-bottom-style: solid; padding: 13px 13px 13px 0;"
-                                                    bgcolor="#ffffff" valign="middle">
-                                                    <img width="140" class="product-image"
-                                                      src="https://cdn.shopify.com/s/files/1/1070/9630/products/Case-2_140x140_cropped@2x.jpg?v=1527243096"
-                                                      alt="Product Image"
-                                                      style="vertical-align: middle; text-align: center; width: 140px; max-width: 140px; height: auto !important; border-radius: 1px; padding: 0px;">
-                                                  </th>
-                                                  <th class="product-details-wrapper table-stack stack-column"
-                                                    style="mso-line-height-rule: exactly; padding-top: 13px; padding-bottom: 13px; border-bottom-width: 2px; border-bottom-color: #dadada; border-bottom-style: solid;"
-                                                    bgcolor="#ffffff" valign="middle">
-                                                    <table cellspacing="0" cellpadding="0" border="0" width="100%"
-                                                      style="min-width: 100%;" role="presentation">
-                                                      <tbody>
-                                                        <tr>
-
-                                                          <th class="line-item-description"
-                                                            style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: 400; color: #666363; padding: 13px 6px 13px 0;"
-                                                            align="left" bgcolor="#ffffff" valign="top">
-                                                            <p style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: 400; color: #666363; margin: 0;"
-                                                              align="left">
-                                                              <a href="https://us.tens.co/tools/emails/click/order-confirmation/1/product/link?url=https%3A%2F%2Fus.tens.co%2Fproducts%2Ftravel-case"
-                                                                target="_blank"
-                                                                style="color: #666363; text-decoration: none !important; text-underline: none; word-wrap: break-word; text-align: left !important; font-weight: bold;">
-                                                                {{$orderDetail->productDetail->product->productname}}
-                                                              </a>
-                                                              <br>
-                                                              <span class="muted"
-                                                                style="text-align: center; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 14px; line-height: 26px; font-weight: normal; color: #bdbdbd; word-break: break-all;">
-
-                                                                Color: {{$orderDetail->productDetail->color}}
-                                                                <br>Size: {{$orderDetail->productDetail->size}}
-                                                              </span>
-                                                            </p>
-                                                          </th>
-
-                                                          <th style="mso-line-height-rule: exactly;" bgcolor="#ffffff"
-                                                            valign="top"></th>
-
-                                                          <th class="right line-item-qty" width="1"
-                                                            style="mso-line-height-rule: exactly; white-space: nowrap; padding: 13px 0 13px 13px;"
-                                                            align="right" bgcolor="#ffffff" valign="top">
-                                                            <p style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: 400; color: #666363; margin: 0;"
-                                                              align="right">
-                                                              ×&nbsp;{{$order->quantity}}
-                                                            </p>
-                                                          </th>
-                                                          <th class="right line-item-line-price" width="1"
-                                                            style="mso-line-height-rule: exactly; white-space: nowrap; padding: 13px 0 13px 26px;"
-                                                            align="right" bgcolor="#ffffff" valign="top">
-                                                            <p style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: 400; color: #666363; margin: 0;"
-                                                              align="right">
-                                                              ${{number_format($orderDetail->productDetail->product->price_sale, 2)}}
-                                                            </p>
-                                                          </th>
-                                                        </tr>
-                                                      </tbody>
-                                                    </table>
-                                                  </th>
-                                                </tr>
-                                                 <!-- End Product Items -->
-                                                @endforeach
-
-                                              </tbody>
-                                            </table>
-                                          </th>
-                                        </tr>
-                                        <tr>
-                                          <th class="pricing-table"
-                                            style="mso-line-height-rule: exactly; padding: 13px 0;" bgcolor="#ffffff"
-                                            valign="top">
-                                            <table cellspacing="0" cellpadding="0" border="0" width="100%"
-                                              style="min-width: 100%;" role="presentation">
-
-                                              <tbody>
-                                                  <!-- Subtotal -->
-                                                  <tr>
-                                                    <th class="table-title" data-key="1468271_subtotal"
-                                                      style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: bold; color: #666363; width: 65%; padding: 6px 0;"
-                                                      align="left" bgcolor="#ffffff" valign="top">Subtotal</th>
-                                                    <th class="table-text"
-                                                      style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: 400; color: #666363; width: 35%; padding: 6px 0;"
-                                                      align="right" bgcolor="#ffffff" valign="middle">${{number_format($order->total_price, 2)}}</th>
-                                                  </tr>
-                                                <tr>   
-                                                      
-
-                                                  <!-- Discount -->
-                                                  <th class="table-title"
-                                                    style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: bold; color: #666363; width: 65%; padding: 6px 0;"
-                                                    align="left" bgcolor="#ffffff" valign="top">
-                                                    <span data-key="1468271_discount"
-                                                      style="font-weight: bold;">Discount</span> ({{$order->discount}}%) 
-                                                  </th>
-                                                  <th class="table-text"
-                                                    style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: 400; color: #666363; width: 35%; padding: 6px 0;"
-                                                    align="right" bgcolor="#ffffff" valign="middle">- ${{ number_format(0, 2) }}</th>
-                                                    <!-- End Discount -->
-                                                </tr>
-
-                                                <!-- Shipping fee -->
-                                                <tr>
-                                                  <th class="table-title"
-                                                    style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: bold; color: #666363; width: 65%; padding: 6px 0;"
-                                                    align="left" bgcolor="#ffffff" valign="top">Shipping Fee/ &amp;
-                                                    Signed (4-9 days)</th>
-                                                  <th class="table-text"
-                                                    style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: 400; color: #666363; width: 35%; padding: 6px 0;"
-                                                    align="right" bgcolor="#ffffff" valign="middle">$0.00</th>
-                                                </tr>
-                                                <!--End Shipping fee -->
-
-                                                <!-- Total Price -->
-                                                <tr class="pricing-table-total-row">
-                                                  <th class="table-title" data-key="1468271_total"
-                                                    style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: bold; color: #666363; width: 65%; padding: 6px 0;"
-                                                    align="left" bgcolor="#ffffff" valign="top">Total</th>
-                                                  <th class="table-text"
-                                                    style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: 400; color: #666363; width: 35%; padding: 6px 0;"
-                                                    align="right" bgcolor="#ffffff" valign="middle">${{number_format($order->total_price, 2)}}</th>
-                                                </tr>
-                                                <!-- End Total Price -->
-
-                                              </tbody>
-
-                                            </table>
-                                          </th>
-                                        </tr>
-                                      </tbody>
-                                    </table>
+                      @foreach($order->orderDetails as $orderDetail)
+                        <!-- Product Item -->
+                        <tr class="row-border-bottom">
+                          <th class="table-stack product-image-wrapper stack-column-center" width="1"
+                              style="mso-line-height-rule: exactly; border-bottom-width: 2px; border-bottom-color: #dadada; border-bottom-style: solid; padding: 13px 13px 13px 0;"
+                              bgcolor="#ffffff" valign="middle">
+                            <img width="140" class="product-image"
+                                src="https://cdn.shopify.com/s/files/1/1070/9630/products/Case-2_140x140_cropped@2x.jpg?v=1527243096"
+                                alt="Product Image"
+                                style="vertical-align: middle; text-align: center; width: 140px; max-width: 140px; height: auto !important; border-radius: 1px; padding: 0px;">
+                          </th>
+                          <th class="product-details-wrapper table-stack stack-column"
+                              style="mso-line-height-rule: exactly; padding-top: 13px; padding-bottom: 13px; border-bottom-width: 2px; border-bottom-color: #dadada; border-bottom-style: solid;"
+                              bgcolor="#ffffff" valign="middle">
+                            <table cellspacing="0" cellpadding="0" border="0" width="100%" style="min-width: 100%;" role="presentation">
+                              <tbody>
+                                <tr>
+                                  <th class="line-item-description"
+                                      style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: 400; color: #666363; padding: 13px 6px 13px 0;"
+                                      align="left" bgcolor="#ffffff" valign="top">
+                                    <p style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: 400; color: #666363; margin: 0;"
+                                      align="left">
+                                      <strong style="color:#666363;">
+                                        {{ $orderDetail->productDetail->product->productname }}
+                                      </strong>
+                                      <br>
+                                      <span class="muted"
+                                            style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 14px; line-height: 26px; color: #bdbdbd;">
+                                        Color: {{ $orderDetail->productDetail->color }}<br>
+                                        Size: {{ $orderDetail->productDetail->size }}
+                                      </span>
+                                    </p>
                                   </th>
 
+                                  <th style="mso-line-height-rule: exactly;" bgcolor="#ffffff" valign="top"></th>
+
+                                  <th class="right line-item-qty" width="1"
+                                      style="mso-line-height-rule: exactly; white-space: nowrap; padding: 13px 0 13px 13px;"
+                                      align="right" bgcolor="#ffffff" valign="top">
+                                    <p style="mso-line-height-rule: exactly; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; color: #666363; margin: 0;"
+                                      align="right">
+                                      ×&nbsp;{{ (int)$orderDetail->quantity }}
+                                    </p>
+                                  </th>
+                                  <th class="right line-item-line-price" width="1"
+                                      style="mso-line-height-rule: exactly; white-space: nowrap; padding: 13px 0 13px 26px;"
+                                      align="right" bgcolor="#ffffff" valign="top">
+                                    <p style="mso-line-height-rule: exactly; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; color: #666363; margin: 0;"
+                                      align="right">
+                                      {{ $money($orderDetail->unit_price * $orderDetail->quantity) }}
+                                    </p>
+                                  </th>
                                 </tr>
-                                <!-- END SECTION: Products With Pricing -->
+                              </tbody>
+                            </table>
+                          </th>
+                        </tr>
+                        <!-- /Product Item -->
+                      @endforeach
 
-    
-                                <!-- BEGIN SECTION: Payment Info -->
-                                <!-- <tr id="section-1468272" class="section payment_info">
-                                  <th style="mso-line-height-rule: exactly; padding: 13px 52px;" bgcolor="#ffffff">
-                                    <table class="table-inner" cellspacing="0" cellpadding="0" border="0" width="100%"
-                                      style="min-width: 100%;" role="presentation"> -->
-                                      <!-- PAYMENT INFO -->
+                    </tbody>
+                  </table>
+                </th>
+              </tr>
 
-                                      <!-- <tbody>
-                                        <tr>
-                                          <th colspan="2" style="mso-line-height-rule: exactly;" bgcolor="#ffffff"
-                                            valign="top">
-                                            <h3 data-key="1468272_payment_info"
-                                              style="font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; color: #bdbdbd; font-size: 16px; line-height: 52px; font-weight: 700; text-transform: uppercase; border-bottom-width: 0; border-bottom-color: #dadada; border-bottom-style: solid; letter-spacing: 1px; margin: 0;"
-                                              align="left">Payment Info</h3>
-                                          </th>
-                                        </tr> -->
+              <!-- ======= BẢNG TỔNG KẾT GIÁ ======= -->
+              <tr>
+                <th class="pricing-table" style="mso-line-height-rule: exactly; padding: 13px 0;" bgcolor="#ffffff" valign="top">
+                  <table cellspacing="0" cellpadding="0" border="0" width="100%" style="min-width: 100%;" role="presentation">
+                    <tbody>
+                      <!-- Subtotal -->
+                      <tr>
+                        <th class="table-title"
+                            style="mso-line-height-rule: exactly; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size:16px; line-height:26px; font-weight:bold; color:#666363; width:65%; padding:6px 0;"
+                            align="left" bgcolor="#ffffff" valign="top">Subtotal</th>
+                        <th class="table-text"
+                            style="mso-line-height-rule: exactly; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size:16px; line-height:26px; color:#666363; width:35%; padding:6px 0;"
+                            align="right" bgcolor="#ffffff" valign="middle">{{ $money($subTotal) }}</th>
+                      </tr>
 
-                                        <!-- PAYMENT METHOD IMAGE -->
+                      <!-- Discount -->
+                      <tr>
+                        <th class="table-title"
+                            style="mso-line-height-rule: exactly; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size:16px; line-height:26px; font-weight:bold; color:#666363; width:65%; padding:6px 0;"
+                            align="left" bgcolor="#ffffff" valign="top">
+                            Discount{{ $discountPercent ? ' ('.$discountPercent.'%)' : '' }}
+                        </th>
+                        <th class="table-text"
+                            style="mso-line-height-rule: exactly; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size:16px; line-height:26px; color:#666363; width:35%; padding:6px 0;"
+                            align="right" bgcolor="#ffffff" valign="middle">
+                            - {{ $money($discountAmount) }}
+                        </th>
+                      </tr>
 
-                                        <!-- <tr>
-                                          <th class="table-title"
-                                            style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: bold; color: #666363; width: 65%; padding: 6px 0;"
-                                            align="left" bgcolor="#ffffff" valign="top">
-                                            <table cellspacing="0" cellpadding="0" border="0" width="100%"
-                                              style="min-width: 100%; font-weight: bold;" role="presentation">
-                                              <tbody>
-                                                <tr style="font-weight: bold;">
-                                                  <th width="40"
-                                                    style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: bold; color: #666363; padding: 8px 10px 8px 0;"
-                                                    align="left" bgcolor="#ffffff" valign="middle">
-                                                    <img width="40"
-                                                      style="width: 40px; vertical-align: middle; height: auto !important; font-weight: bold;"
-                                                      alt="Mastercard Icon"
-                                                      src="https://orderlyemails.com/mobile-receipt-mastercard.png">
-                                                  </th>
-                                                  <th
-                                                    style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: bold; color: #666363; padding: 8px 0;"
-                                                    align="left" bgcolor="#ffffff" valign="middle">
+                      <!-- VAT 10% -->
+                      <tr>
+                        <th class="table-title"
+                            style="mso-line-height-rule: exactly; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size:16px; line-height:26px; font-weight:bold; color:#666363; width:65%; padding:6px 0;"
+                            align="left" bgcolor="#ffffff" valign="top">VAT (10%)</th>
+                        <th class="table-text"
+                            style="mso-line-height-rule: exactly; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size:16px; line-height:26px; color:#666363; width:35%; padding:6px 0;"
+                            align="right" bgcolor="#ffffff" valign="middle">{{ $money($vat) }}</th>
+                      </tr>
 
-                                                    Mastercard
+                      <!-- Shipping fee -->
+                      <tr>
+                        <th class="table-title"
+                            style="mso-line-height-rule: exactly; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size:16px; line-height:26px; font-weight:bold; color:#666363; width:65%; padding:6px 0;"
+                            align="left" bgcolor="#ffffff" valign="top">
+                            Shipping{{ $shippingProvince ? ' ('.$shippingProvince.')' : '' }}
+                        </th>
+                        <th class="table-text"
+                            style="mso-line-height-rule: exactly; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size:16px; line-height:26px; color:#666363; width:35%; padding:6px 0;"
+                            align="right" bgcolor="#ffffff" valign="middle">{{ $money($shippingFee) }}</th>
+                      </tr>
 
+                      <!-- Total -->
+                      <tr class="pricing-table-total-row">
+                        <th class="table-title" data-key="1468271_total"
+                            style="mso-line-height-rule: exactly; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size:16px; line-height:26px; font-weight:bold; color:#666363; width:65%; padding:6px 0;"
+                            align="left" bgcolor="#ffffff" valign="top">Total</th>
+                        <th class="table-text"
+                            style="mso-line-height-rule: exactly; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size:16px; line-height:26px; color:#666363; width:35%; padding:6px 0;"
+                            align="right" bgcolor="#ffffff" valign="middle">{{ $money($displayTotal) }}</th>
+                      </tr>
 
-                                                    <span class="table-muted"
-                                                      style="font-size: 14px; font-weight: bold; color: #bdbdbd; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla';">
-                                                      (••••••••••••6500)</span>
-
-                                                  </th>
-                                                </tr>
-                                              </tbody>
-                                            </table>
-                                          </th>
-                                          <th class="table-text"
-                                            style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: 400; color: #666363; width: 35%; padding: 13px 0;"
-                                            align="right" bgcolor="#ffffff" valign="middle">
-                                            $89.00
-                                          </th>
-                                        </tr> -->
-                                        <!-- END PAYMENT METHOD IMAGE -->
-
-                                      <!-- </tbody>
-                                    </table>
-                                  </th>
-                                </tr> -->
-                                <!-- END SECTION: Payment Info -->
-
+                      {{-- NOTE / MESSAGE --}}
+                      @if(!empty($order->message))
+                        <tr>
+                          <th colspan="2"
+                              style="mso-line-height-rule: exactly; padding-top:10px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size:14px; line-height:22px; color:#666363; text-align:left;"
+                              bgcolor="#ffffff" valign="top">
+                              <strong style="color:#070000; text-transform:uppercase; letter-spacing:1px;">Order Note:</strong>
+                              <span style="display:inline-block; margin-left:6px; color:#666363;">{{ $order->message }}</span>
+                          </th>
+                        </tr>
+                      @endif
+                    </tbody>
+                  </table>
+                </th>
+              </tr>
+              <!-- /BẢNG TỔNG KẾT GIÁ -->
+            </tbody>
+          </table>
+        </th>
+      </tr>
+     
 
                                 <!-- BEGIN SECTION: Customer And Shipping Address -->
                                 <tr id="section-1468273" class="section customer_and_shipping_address">
@@ -860,7 +814,7 @@
                                     align="center" bgcolor="#ffffff">
                                     <p style="mso-line-height-rule: exactly; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 16px; line-height: 26px; font-weight: 400; color: #666363; margin: 0;"
                                       align="center">If you need help with anything please don't hesitate to drop us an
-                                      email: eshop.stable@gmail.com</p>
+                                      email: Baothanhnguyen1695@gmail.com</p>
                                   </th>
                                 </tr>
                                 <!-- END SECTION: Closing Text -->
@@ -1002,11 +956,11 @@
                                                     width="100%"
                                                     style="mso-line-height-rule: exactly; padding-left: 5%; font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Karla'; font-size: 14px; line-height: 24px; font-weight: 400; color: #a3a1a1; text-transform: none;"
                                                     align="center" bgcolor="#ffffff" valign="top">
-                                                    Stable<br style="text-align: center;">
-                                                    175 Tay Son, Dong Da<br style="text-align: center;">
-                                                    Ha Noi, Viet Nam<br style="text-align: center;">
+                                                    Perfetto VN<br style="text-align: center;">
+                                                    176 Tran Phu<br style="text-align: center;">
+                                                    Hue, Viet Nam<br style="text-align: center;">
                                                     <br style="text-align: center;">
-                                                    Copyright © 2022
+                                                    Copyright © 2025
                                                   </th>
                                                 </tr>
                                                 <!-- Store Address : END -->
@@ -1031,7 +985,7 @@
                                             align="center" bgcolor="#ffffff">
                                             <a href="#"
                                               target="_blank" data-key="section_shop_block1"
-                                              style="color: #ecba78; text-decoration: none !important; text-underline: none; font-size: 14px; font-weight: 400; text-transform: none;">eshop.stable.com</a>
+                                              style="color: #ecba78; text-decoration: none !important; text-underline: none; font-size: 14px; font-weight: 400; text-transform: none;">Perfetto.com.vn</a>
                                           </th>
                                         </tr>
                                         <!-- Store Website : END -->

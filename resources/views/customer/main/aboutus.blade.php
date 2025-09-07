@@ -21,16 +21,13 @@
                     <div class="about-content">
                         <span class="about-content-title mb-20"> Why Choose us</span>
                         <h2 class="mb-25">We do not buy from the open market & traders.</h2>
-                        <p class="mb-20">Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugit illo, est
-                            repellendus are quia voluptate neque reiciendis ea placeat labore maiores cum, hic
-                            ducimus ad a dolorem soluta consectetur adipisci. Perspiciatis quas ab quibusdam is.</p>
-                        <p class="mb-25">Itaque accusantium eveniet a laboriosam dolorem? Magni suscipit est corrupti explicabo non
-                            perspiciatis, excepturi ut asperiores assumenda rerum? Provident ab corrupti sequi, voluptates repudiandae eius odit
-                            aut.</p>
+                        <p class="mb-20">Over 12 years of experience, Perfetto is well knownFrom Melbourne, with over 11 years old, Perfetto is known for coffee and innovation.</p>
+                        <p class="mb-25">Starting with premium coffee roasted in Australia and Vietnam, Perfetto gradually asserted its leading position in the market by cooperating and becoming the exclusive distributor
+                             of high-end brands such as De'Longhi , LaCimbali, Nutribullet and Kenwood.</p>
                     </div>
                     <div class="about-author d-flex align-items-center">
                         <div class="about-author-left">
-                            <h4>Bruce Sutton</h4>
+                            <h4>Michael Huynh</h4>
                             <span>CEO - Founder</span>
                         </div>
                         <img src="/customer/assets/img/sign.png" alt="signature">
@@ -63,14 +60,14 @@
                                 <br>
                                 CUSTOMERS
                             </h2>
-                            <span class="text-white js-counter" data-count="250">0</span>
+                            <span class="text-white js-counter" data-count="2500">0</span>
                         </div>
                         <div class="counterup-banner-items text-center">
                             <h2 class="text-white">MONTHLY
                                 <br>
                                 ORDERS
                             </h2>
-                            <span class="text-white js-counter" data-count="300">0</span>
+                            <span class="text-white js-counter" data-count="1000">0</span>
                         </div>  
                     </div>
                 </div>

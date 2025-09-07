@@ -142,3 +142,381 @@
     transform: rotate(-180deg);
 }
 /* FAQ CSS */
+/* Hàng các lựa chọn: dàn ngang + khoảng cách đẹp */
+.variant-input-fieldset{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+/* ================== TIER PILL (Signature / High-Class / Limited) ================== */
+
+/* Ô lựa chọn */
+
+/* Bo tròn pill cho Tier giống button chính */
+:root{
+  --btn-radius: 4px;        /* bo tròn kiểu pill; muốn ít tròn hơn thì dùng 12px/16px */
+}
+
+.variant-input-fieldset .variant-size-value{
+  height:40px;
+  min-width:120px;
+  padding:0 18px;
+  border:1px solid #d9d9d9;
+  border-radius:var(--btn-radius);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+
+/* khi hover/chọn/disable */
+.variant-input-fieldset .variant-size-value:hover{
+  border-color:#ee2761;
+}
+.product-size:checked + .variant-size-value{
+  background:#ee2761 !important;
+  color:#fff !important;
+  border-color:#ee2761 !important;
+  border-radius:var(--btn-radius);   /* giữ bo tròn khi active */
+}
+.product-size:disabled + .variant-size-value{
+  opacity:.45;
+  pointer-events:none;
+}
+
+/* tắt pseudo-element gây che chữ nếu theme có */
+.product-size + .variant-size-value::before{ content:none !important; }
+
+
+/* ================== GRID SẢN PHẨM CÂN CHIỀU CAO (nếu cần) ================== */
+.shop-product-main .row > [class*="col"]{
+  display:flex;                         /* để card full chiều cao cột */
+}
+.product-items{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  height:100%;
+}
+
+/* Ảnh: khung đồng nhất (chọn 1 tỉ lệ bạn thích) */
+.product-items-thumbnail{
+  /* Cách A: ô vuông */
+  aspect-ratio: 2 / 2;
+  /* Cách B (nếu muốn cao hơn): aspect-ratio: 4 / 5; */
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden; border-radius:12px; background:#fff;
+}
+.product-items-img{ width:100%; height:100%; object-fit:cover; }
+
+/* Tiêu đề: tối đa 2 dòng, cao đều */
+.product-items-content-title a{
+  display:-webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;        /* 2 dòng */
+  overflow: hidden;
+  min-height: 44px;              /* ~2 dòng chữ */
+  line-height: 1.2;
+}
+
+/* Giá & rating… đặt min-height nhẹ để không làm card “nhảy” */
+.product-items-price{ min-height: 26px; }
+.product-rating{ min-height: 20px; }
+
+/* Đưa hàng nút hành động xuống đáy card */
+.product-items-action{ margin-top:auto; }
+
+
+/* Đừng bôi viền cả fieldset */
+.variant-input-fieldset.is-invalid{
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+/* Với TIER: làm viền đỏ trên từng ô label */
+.variant-input-fieldset.is-invalid .variant-size-value{
+  border-color: #dc3545 !important;
+}
+
+/* Với COLOR: viền đỏ vòng tròn màu */
+.variant-input-fieldset.is-invalid .variant-color-value span{
+  box-shadow: 0 0 0 2px #dc3545;   /* đường viền đỏ */
+  border-radius: 50%;
+}
+
+/* Màu chữ thông báo dưới legend */
+.variant-error{
+  color:#dc3545;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.cat-icon{width:24px;height:24px;object-fit:contain;margin-right:8px}
+
+/* Không cho carousel/slide bị đặt height cố định */
+
+.slider-section .carousel {
+  max-width: 1200px;   /* hoặc 1000px… */
+  margin: 0 auto;      /* căn giữa */
+  border-radius: 12px; /* tuỳ thích */
+  overflow: hidden;    /* để bo góc đẹp */
+}
+
+.slider-section .carousel-inner,
+.slider-section .carousel-item {
+  height: auto !important;
+}
+
+/* Ảnh chiếm full chiều ngang, giữ nguyên tỉ lệ, KHÔNG cắt */
+.slider-section .home-slide-img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  object-fit: contain !important;   /* quan trọng: hiển thị đủ ảnh */
+  background: transparent !important;
+}
+
+/* Nếu project có rule cũ đặt background-image cho slide, tắt hẳn */
+.slider-section .carousel-item[style*="background"] {
+  background-image: none !important;
+  background: transparent !important;
+}
+/* ===== Carousel fixed frame ===== */
+/* Khung cố định cho slide */
+.slider-section .slider-frame{
+  position: relative;
+  width: 100%;
+  /* đúng tỉ lệ ảnh của bạn 3320x420 */
+  aspect-ratio: 3320 / 420;
+  overflow: hidden;
+  background:#fff;   /* để lấp khoảng trống khi dùng contain */
+}
+
+/* Hiển thị đủ ảnh, KHÔNG crop */
+.slider-section .slider-frame img{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;   /* <-- đổi từ cover sang contain */
+  display: block;
+}
+
+/* bảo đảm không có rule cũ nào ép chiều cao */
+.slider-section img{ max-height: none !important; }
+
+/* Khung & ảnh */
+.banner-section .banner-items-thumbnail{ display:block; width:100%; border-radius:12px; overflow:hidden; }
+.banner-section .banner-items-thumbnail img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* Banner 1 (cột trái .col-5) */
+.banner-section .col-5 .banner-items-thumbnail{ height:880px; }
+
+/* Banner 2 & 3 (cột phải .col-7, 2 ô .col-6) */
+.banner-section .col-7 .col-6 .banner-items-thumbnail{ height:500px; }
+
+/* Banner 4 (ô dưới cùng bên phải – không có col, nên target theo cây DOM) */
+.banner-section .col-7 > .row > .banner-items .banner-items-thumbnail{ height:350px; }
+
+/* Responsive */
+@media (max-width: 992px){
+  .banner-section .col-5 .banner-items-thumbnail{ height:280px; }
+  .banner-section .col-7 .col-6 .banner-items-thumbnail{ height:150px; }
+  .banner-section .col-7 > .row > .banner-items .banner-items-thumbnail{ height:170px; }
+}
+@media (max-width: 576px){
+  .banner-section .banner-items-thumbnail{ height:200px !important; }
+}
+
+.color-main{ color: var(--color-main); }
+.reviews-ui{ margin-top:40px; }
+
+/* Top summary line */
+.reviews-ui .rating-summary{
+  display:flex; align-items:center; gap:16px; margin-bottom:16px;
+}
+.reviews-ui .rating-summary .point{
+  font-weight:700; font-size:28px; line-height:1; color:#111827;
+}
+.reviews-ui .rating-summary .stars{ line-height:1; }
+
+/* Star (biểu tượng đẹp hơn) — dùng svg để nét */
+.star{
+  width:18px; height:18px; display:inline-block; vertical-align:middle;
+  mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>') no-repeat center / contain;
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>') no-repeat center / contain;
+  background: var(--star-off);
+}
+.star.on{ background: var(--star-on); }
+
+/* Card form + item */
+.reviews-ui .card{
+  border:1px solid var(--ring); background:var(--bg-card);
+  border-radius:14px; box-shadow:0 6px 18px rgba(0,0,0,.04);
+}
+.reviews-ui .card .card-body{ padding:16px 18px; }
+
+/* Radio sao trong form */
+.rating-input{ display:flex; align-items:center; gap:10px; }
+.rating-input label{
+  display:flex; align-items:center; gap:6px; font-size:14px; color:var(--text-500);
+}
+.rating-input input{ accent-color: var(--color-main); }
+
+/* Inputs trong form */
+.reviews-ui .form-control{
+  border-radius:10px; border:1px solid var(--ring);
+  transition:border-color .2s, box-shadow .2s;
+}
+.reviews-ui .form-control:focus{
+  border-color: var(--color-main)!important;
+  box-shadow:0 0 0 4px rgba(14, 0, 4, 0.12);
+}
+
+/* Button theme */
+.reviews-ui .btn-primary{
+  background: var(--color-main); border-color: var(--color-main);
+  border-radius:10px; padding:.55rem 1rem;
+}
+.reviews-ui .btn-primary:hover{ filter:brightness(.95); }
+
+/* Review item */
+.review-item{
+  border:1px solid var(--ring); border-radius:14px; background:#fff;
+  padding:16px 18px; box-shadow:0 4px 12px rgba(0,0,0,.03);
+}
+.review-item + .review-item{ margin-top:14px; }
+
+.review-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.review-author{ font-weight:600; color:#111827; }
+.review-meta{ color:var(--text-400); font-size:13px; }
+
+.review-stars .star{ width:16px; height:16px; }
+
+/* Admin reply */
+.admin-reply{
+  margin-top:10px; padding:10px 12px;
+  background:#fff6f9; border:1px dashed var(--ring-strong);
+  border-radius:10px; color:#160c0cef; font-size:14px;
+}
+.admin-reply small{ color:var(--color-main); font-weight:600; }
+
+/* Pagination tweak (Bootstrap) */
+.reviews-ui .pagination .page-link{
+  border-radius:8px; border:1px solid var(--ring);
+  color:var(--text-500);
+}
+.reviews-ui .pagination .page-item.active .page-link{
+  background:var(--color-main); border-color:var(--color-main);
+}
+
+:root{
+  /* MÀU CHỦ ĐẠO – lấy đúng mã màu brand của bạn */
+  --color-main: #ee2761;          /* nút, viền active */
+  --star-on: #fa9e00;   /* vàng (có thể đổi) */
+  --star-off:#e5e7eb;   /* xám nhạt *
+
+  /* Màu nền/thanh trạng thái card form + item */
+  --bg-card:   #ffffff;
+  --ring:      #e5e7eb;           /* viền xám nhạt của card/input */
+  --ring-strong: #f1a8c1;         /* viền dashed reply admin */
+  --text-500:  #374151;           /* màu chữ form/label */
+  --text-400:  #6b7280;           /* màu chữ meta thời gian */
+}
+
+.star{
+  width:18px; height:18px; display:inline-block; vertical-align:middle;
+  background: var(--star-off);
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>') no-repeat center / contain;
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>') no-repeat center / contain;
+}
+
+/* ---- Các trạng thái tô màu ---- */
+/* 1) Cho cả 2 tên class bạn đang dùng: .on và .star-fill */
+.star.on,
+.star.star-fill{
+  background: var(--star-on) !important;
+}
+
+/* 2) Tô sao cạnh radio khi người dùng chọn (markup: input + span(số) + span.star) */
+.rating-input input[type="radio"]:checked + span + .star{
+  background: var(--star-on) !important;
+}
+
+/* Tuỳ chọn: khi hover vào label, tô thử sao để có feedback */
+.rating-input label:hover .star{
+  filter: brightness(2);
+}
+
+.avatar-circle {
+    background-color: #ff2d55; /* cùng màu với nút Submit Review */
+    color: #fff;               /* chữ trắng cho nổi */
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* ===================== STAR (bo tròn + hiệu ứng) ===================== */
+
+/* Sửa biến & đảm bảo comment đóng đúng */
+:root{
+  --color-main: #ee2761;
+  --star-on:   #fa9e00;     /* vàng khi fill */
+  --star-off:  #e5e7eb;     /* xám khi rỗng */
+  --bg-card:   #ffffff;
+  --ring:      #e5e7eb;
+  --ring-strong: #f1a8c1;
+  --text-500:  #374151;
+  --text-400:  #6b7280;
+}
+
+/* Ngôi sao bo tròn dùng mask SVG (path tròn – từ Heroicons) */
+.star{
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  background: var(--star-off);
+  /* mask tròn hơn */
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l1.519 3.653a1.2 1.2 0 001.006.737l3.967.32c1.172.095 1.646 1.516.749 2.285l-3.02 2.566a1.2 1.2 0 00-.386 1.273l.924 3.861c.274 1.145-.964 2.033-1.96 1.45l-3.431-1.994a1.2 1.2 0 00-1.2 0L7.95 19.555c-.997.584-2.235-.305-1.96-1.45l.924-3.861a1.2 1.2 0 00-.386-1.273L3.507 10.205c-.897-.769-.423-2.19.749-2.285l3.967-.32a1.2 1.2 0 001.006-.737l1.559-3.653z"/></svg>') no-repeat center / contain;
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l1.519 3.653a1.2 1.2 0 001.006.737l3.967.32c1.172.095 1.646 1.516.749 2.285l-3.02 2.566a1.2 1.2 0 00-.386 1.273l.924 3.861c.274 1.145-.964 2.033-1.96 1.45l-3.431-1.994a1.2 1.2 0 00-1.2 0L7.95 19.555c-.997.584-2.235-.305-1.96-1.45l.924-3.861a1.2 1.2 0 00-.386-1.273L3.507 10.205c-.897-.769-.423-2.19.749-2.285l3.967-.32a1.2 1.2 0 001.006-.737l1.559-3.653z"/></svg>') no-repeat center / contain;
+  transition: transform .15s ease, filter .15s ease;
+}
+
+/* Trạng thái đã fill (dùng cho cả .on và .star-fill bạn đang dùng) */
+.star.on,
+.star.star-fill{
+  background: var(--star-on) !important;
+}
+
+.star:hover{
+  transform: scale(1.2) rotate(-10deg);
+  filter: brightness(1.3);
+  cursor: pointer;
+}
+/* Khi người dùng chọn radio ở phần “Choose Star Rating” */
+.rating-input input[type="radio"]:checked + span + .star{
+  background: var(--star-on) !important;
+}
+
+/* Hiệu ứng hover nhẹ khi rê chuột vào label chứa sao */
+.rating-input label:hover .star{
+  transform: scale(1.15);
+  filter: drop-shadow(0 1px 3px rgba(250,158,0,.35));
+}
+
+/* Sao trong danh sách review nhỏ hơn chút */
+.review-stars .star{
+  width: 16px;
+  height: 16px;
+}
+
+textarea.form-control:focus {
+  border-color: #ff4e74;
+  box-shadow: 0 0 0 2px rgba(255, 78, 116, 0.08);
+}

@@ -26,8 +26,8 @@
                         <li class="account-menu-list">
                             <a href="/wishlist">Wishlist</a>
                         </li>
-                        <li class="account-menu-list">
-                            <form action="logout" method="POST">
+                       <li class="account-menu-list">
+                            <form action="{{ route('customer.logout') }}" method="POST">
                                 @csrf
                                 <button type="submit">Log Out</button>
                             </form>

@@ -17,68 +17,78 @@
         </div>
         <div class="product-items-price">
             @if ($product->price_sale != 0)
-            <span style="color: #ee2761; font-size: 18px" class="current-price">${{number_format($product->price_sale,
+            <span style="color: #070002; font-size: 18px" class="current-price">${{number_format($product->price_sale,
                 2)}}</span>
             <span class="price-divided"></span>
             <span class="old-price">${{number_format($product->price, 2)}}</span>
             @else
-            <span style="color: #ee2761; font-size: 18px" class="current-price">${{number_format($product->price_sale,
+            <span style="color: #0a0003; font-size: 18px" class="current-price">${{number_format($product->price_sale,
                 2)}}</span>
             @endif
 
         </div>
-        <ul class="product-rating d-flex">
-            <li class="rating-list">
-                <span class="rating-list-icon">
-                    <svg class="rating-list-icon-svg" xmlns="http://www.w3.org/2000/svg" width="14.105" height="14.732"
-                        viewBox="0 0 10.105 9.732">
-                        <path data-name="star - Copy"
-                            d="M9.837,3.5,6.73,3.039,5.338.179a.335.335,0,0,0-.571,0L3.375,3.039.268,3.5a.3.3,0,0,0-.178.514L2.347,6.242,1.813,9.4a.314.314,0,0,0,.464.316L5.052,8.232,7.827,9.712A.314.314,0,0,0,8.292,9.4L7.758,6.242l2.257-2.231A.3.3,0,0,0,9.837,3.5Z"
-                            transform="translate(0 -0.018)" fill="currentColor"></path>
-                    </svg>
-                </span>
-            </li>
-            <li class="rating-list">
-                <span class="rating-list-icon">
-                    <svg class="rating-list-icon-svg" xmlns="http://www.w3.org/2000/svg" width="14.105" height="14.732"
-                        viewBox="0 0 10.105 9.732">
-                        <path data-name="star - Copy"
-                            d="M9.837,3.5,6.73,3.039,5.338.179a.335.335,0,0,0-.571,0L3.375,3.039.268,3.5a.3.3,0,0,0-.178.514L2.347,6.242,1.813,9.4a.314.314,0,0,0,.464.316L5.052,8.232,7.827,9.712A.314.314,0,0,0,8.292,9.4L7.758,6.242l2.257-2.231A.3.3,0,0,0,9.837,3.5Z"
-                            transform="translate(0 -0.018)" fill="currentColor"></path>
-                    </svg>
-                </span>
-            </li>
-            <li class="rating-list">
-                <span class="rating-list-icon">
-                    <svg class="rating-list-icon-svg" xmlns="http://www.w3.org/2000/svg" width="14.105" height="14.732"
-                        viewBox="0 0 10.105 9.732">
-                        <path data-name="star - Copy"
-                            d="M9.837,3.5,6.73,3.039,5.338.179a.335.335,0,0,0-.571,0L3.375,3.039.268,3.5a.3.3,0,0,0-.178.514L2.347,6.242,1.813,9.4a.314.314,0,0,0,.464.316L5.052,8.232,7.827,9.712A.314.314,0,0,0,8.292,9.4L7.758,6.242l2.257-2.231A.3.3,0,0,0,9.837,3.5Z"
-                            transform="translate(0 -0.018)" fill="currentColor"></path>
-                    </svg>
-                </span>
-            </li>
-            <li class="rating-list">
-                <span class="rating-list-icon">
-                    <svg class="rating-list-icon-svg" xmlns="http://www.w3.org/2000/svg" width="14.105" height="14.732"
-                        viewBox="0 0 10.105 9.732">
-                        <path data-name="star - Copy"
-                            d="M9.837,3.5,6.73,3.039,5.338.179a.335.335,0,0,0-.571,0L3.375,3.039.268,3.5a.3.3,0,0,0-.178.514L2.347,6.242,1.813,9.4a.314.314,0,0,0,.464.316L5.052,8.232,7.827,9.712A.314.314,0,0,0,8.292,9.4L7.758,6.242l2.257-2.231A.3.3,0,0,0,9.837,3.5Z"
-                            transform="translate(0 -0.018)" fill="currentColor"></path>
-                    </svg>
-                </span>
-            </li>
-            <li class="rating-list">
-                <span class="rating-list-icon">
-                    <svg class="rating-list-icon-svg" xmlns="http://www.w3.org/2000/svg" width="14.105" height="14.732"
-                        viewBox="0 0 10.105 9.732">
-                        <path data-name="star - Copy"
-                            d="M9.837,3.5,6.73,3.039,5.338.179a.335.335,0,0,0-.571,0L3.375,3.039.268,3.5a.3.3,0,0,0-.178.514L2.347,6.242,1.813,9.4a.314.314,0,0,0,.464.316L5.052,8.232,7.827,9.712A.314.314,0,0,0,8.292,9.4L7.758,6.242l2.257-2.231A.3.3,0,0,0,9.837,3.5Z"
-                            transform="translate(0 -0.018)" fill="currentColor"></path>
-                    </svg>
-                </span>
-            </li>
-        </ul>
+                    {{-- ⭐ Rating động: full + half + empty, luôn thẳng hàng, màu #bda107de --}}
+                    @php
+                        $avg    = (float) ($product->rating_avg ?? 0);
+                        $full   = floor($avg);
+                        $half   = ($avg - $full) >= 0.5;
+                        $empty  = 5 - $full - ($half ? 1 : 0);
+                        $count  = (int) ($product->rating_count ?? 0);
+                    @endphp
+
+                    <div class="product-details-info-rating d-flex align-items-center mb-15">
+                        <ul class="rating d-flex" style="gap:6px; padding:0; margin:0; list-style:none;">
+                            {{-- sao đầy --}}
+                            @for ($i = 0; $i < $full; $i++)
+                            <li class="rating-list" style="width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;">
+                                <span class="rating-list-icon" style="position:relative;width:14px;height:14px;display:block;color:#bda107de;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10.105 9.732"
+                                    style="width:14px;height:14px;display:block;fill:#bda107de;">
+                                    <path d="M9.837,3.5,6.73,3.039,5.338.179a.335.335,0,0,0-.571,0L3.375,3.039.268,3.5a.3.3,0,0,0-.178.514L2.347,6.242,1.813,9.4a.314.314,0,0,0,.464.316L5.052,8.232,7.827,9.712A.314.314,0,0,0,8.292,9.4L7.758,6.242l2.257-2.231A.3.3,0,0,0,9.837,3.5Z"/>
+                                </svg>
+                                </span>
+                            </li>
+                            @endfor
+
+                            {{-- nửa sao --}}
+                            @if ($half)
+                            <li class="rating-list" style="width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;">
+                                <span class="rating-list-icon" style="position:relative;width:14px;height:14px;display:block;color:#bda107de;">
+                                {{-- nửa trái đậm --}}
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10.105 9.732"
+                                    style="position:absolute;inset:0;width:14px;height:14px;clip-path:inset(0 50% 0 0);fill:#bda107de;">
+                                    <path d="M9.837,3.5,6.73,3.039,5.338.179a.335.335,0,0,0-.571,0L3.375,3.039.268,3.5a.3.3,0,0,0-.178.514L2.347,6.242,1.813,9.4a.314.314,0,0,0,.464.316L5.052,8.232,7.827,9.712A.314.314,0,0,0,8.292,9.4L7.758,6.242l2.257-2.231A.3.3,0,0,0,9.837,3.5Z"/>
+                                </svg>
+                                {{-- nửa phải nhạt --}}
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10.105 9.732"
+                                    style="position:absolute;inset:0;width:14px;height:14px;clip-path:inset(0 0 0 50%);fill:#bda107de;opacity:.3;">
+                                    <path d="M9.837,3.5,6.73,3.039,5.338.179a.335.335,0,0,0-.571,0L3.375,3.039.268,3.5a.3.3,0,0,0-.178.514L2.347,6.242,1.813,9.4a.314.314,0,0,0,.464.316L5.052,8.232,7.827,9.712A.314.314,0,0,0,8.292,9.4L7.758,6.242l2.257-2.231A.3.3,0,0,0,9.837,3.5Z"/>
+                                </svg>
+                                <svg aria-hidden="true" viewBox="0 0 10.105 9.732" style="visibility:hidden;width:14px;height:14px;"></svg>
+                                </span>
+                            </li>
+                            @endif
+
+                            {{-- sao rỗng --}}
+                            @for ($i = 0; $i < $empty; $i++)
+                            <li class="rating-list" style="width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;">
+                                <span class="rating-list-icon" style="width:14px;height:14px;display:block;color:#bda107de;opacity:.3;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10.105 9.732"
+                                    style="width:14px;height:14px;display:block;fill:#bda107de;">
+                                    <path d="M9.837,3.5,6.73,3.039,5.338.179a.335.335,0,0,0-.571,0L3.375,3.039.268,3.5a.3.3,0,0,0-.178.514L2.347,6.242,1.813,9.4a.314.314,0,0,0,.464.316L5.052,8.232,7.827,9.712A.314.314,0,0,0,8.292,9.4L7.758,6.242l2.257-2.231A.3.3,0,0,0,9.837,3.5Z"/>
+                                </svg>
+                                </span>
+                            </li>
+                            @endfor
+                        </ul>
+
+                        <span class="product-items-rating-count-number ms-2">
+                            ({{ $count }} review{{ $count !== 1 ? 's' : '' }})
+                        </span>
+                    </div>
+
+
+
         <ul class="product-items-action d-flex">
             <li class="product-items-action-list col-5">
                 <a href="/{{$product->slug}}.html">

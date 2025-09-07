@@ -1,36 +1,31 @@
     <!-- Slide -->
     
-    <section class="slider-section">
-      <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <img src="./customer/assets/img/slider1.png" class="d-block w-100" alt="slider1" />
-          </div>
-          <div class="carousel-item">
-            <img src="./customer/assets/img/slider2.png" class="d-block w-100" alt="slider2" />
-          </div>
-          <div class="carousel-item">
-            <img src="./customer/assets/img/slider3.png" class="d-block w-100" alt="slider3" />
-          </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
-          data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <!-- <span class="visually-hidden">Previous</span> -->
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
-          data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <!-- <span class="visually-hidden">Next</span> -->
-        </button>
-      </div>
-      <div class="my-cointainer">
-        <div class="row d-flex">
-          <div class="col-6"></div>
-          <div class="col-6"></div>
+<section class="slider-section">
+  <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <div class="slider-frame">
+          <img src="/customer/assets/img/slider1.png" alt="slider1">
         </div>
       </div>
-    </section>
+
+      <div class="carousel-item">
+        <div class="slider-frame">
+          <img src="/customer/assets/img/slider2.png" alt="slider2">
+        </div>
+      </div>
+
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</section>
 
       <!-- Banner Collection  -->
 
@@ -42,19 +37,19 @@
               <a href="/shop" class="banner-items-thumbnail position-relative">
                 <img alt="" src="./customer/assets/img/banner1.png" />
                 <div class="banner-items-content position-absolute">
-                  <span class="banner-items-content-subtitle">25% Discount</span>
-                  <h2 class="banner-items-content-title">
-                    Spring Collection
-                    <br />
-                    Style To
-                  </h2>
-                  <span class="banner-items-content-link">View Discounts
-                    <svg class="banner-items-content-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20.2"
-                      height="12.2" viewBox="0 0 6.2 6.2">
-                      <path d="M7.1,4l-.546.546L8.716,6.713H4v.775H8.716L6.554,9.654,7.1,10.2,9.233,8.067,10.2,7.1Z"
-                        transform="translate(-4 -4)" fill="currentColor"></path>
-                    </svg>
-                  </span>
+                  <span class="banner-items-content-subtitle" style="color:#fff;">50% Discount</span>
+                    <h2 class="banner-items-content-title" style="color:#fff;">
+                      Machine Collection
+                      <br />
+                    </h2>
+                    <span class="banner-items-content-link" style="color:#fff;">View Discounts
+                      <svg class="banner-items-content-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20.2"
+                        height="12.2" viewBox="0 0 6.2 6.2" style="fill:#fff;">
+                        <path d="M7.1,4l-.546.546L8.716,6.713H4v.775H8.716L6.554,9.654,7.1,10.2,9.233,8.067,10.2,7.1Z"
+                          transform="translate(-4 -4)" fill="currentColor"></path>
+                      </svg>
+                    </span>
+
                 </div>
               </a>
             </div>
@@ -68,11 +63,10 @@
                     <div class="banner-items-content position-absolute">
                       <span class="banner-items-content-subtitle">25% Discount</span>
                       <h2 class="banner-items-content-title">
-                        Spring Collection
-                        <br />
-                        Style To
+                        Coffee Flavor 
+                        <br /> 
                       </h2>
-                      <span class="banner-items-content-link">View Discounts
+                      <span class="banner-items-content-link">Explore
                         <svg class="banner-items-content-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20.2"
                           height="12.2" viewBox="0 0 6.2 6.2">
                           <path d="M7.1,4l-.546.546L8.716,6.713H4v.775H8.716L6.554,9.654,7.1,10.2,9.233,8.067,10.2,7.1Z"
@@ -90,9 +84,9 @@
                     <div class="banner-items-content position-absolute">
                       <span class="banner-items-content-subtitle">25% Discount</span>
                       <h2 class="banner-items-content-title">
-                        Spring Collection
+                        Coffee
                         <br />
-                        Style To
+                        Professional
                       </h2>
                       <span class="banner-items-content-link">View Discounts
                         <svg class="banner-items-content-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20.2"
@@ -111,9 +105,9 @@
                   <div class="banner-items-content position-absolute">
                     <span class="banner-items-content-subtitle">25% Discount</span>
                     <h2 class="banner-items-content-title">
-                      Spring Collection
+                      Coffee
                       <br />
-                      Style To
+                      Art
                     </h2>
                     <span class="banner-items-content-link">View Discounts
                       <svg class="banner-items-content-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="20.2"

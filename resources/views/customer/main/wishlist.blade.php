@@ -90,4 +90,30 @@
       </div>
   </section>
   @include('customer.component.shipping_banner')
+                  {{-- Wishlist actions --}}
+                <script>
+                  const WL_ADD_URL    = "{{ route('wishlist.add') }}";
+                  const WL_REMOVE_URL = "{{ route('wishlist.remove') }}";
+                  const CSRF          = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+                  // Nếu bạn đã có hàm removeWishList ở file JS chung thì có thể bỏ block này.
+                  function removeWishList(productId) {
+                    $.post(WL_REMOVE_URL, { _token: CSRF, product_id: productId })
+                      .done(function (res) {
+                        // Xoá hàng trong bảng
+                        $(".prodId-" + productId).remove();
+
+                        // Giảm badge đếm (nếu có)
+                        const $badge = $(".wish-list");
+                        if ($badge.length) {
+                          const n = Math.max(0, parseInt($badge.text(), 10) - 1);
+                          $badge.text(n);
+                        }
+                      })
+                      .fail(function () {
+                        new Notify({ status: 'error', title: 'Wishlist', text: 'Remove failed. Try again!' });
+                      });
+                  }
+                </script>
+
 @endsection

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Services\Category\CategoryService;
 use App\Http\Services\Product\ProductService;
 use App\Http\Services\Main\MainService;
+use App\Models\Post;   // 👉 thêm model Post
 
 class MainController extends Controller
 {
@@ -23,7 +24,11 @@ class MainController extends Controller
         $categories = $this->categoryService->getParent();
         $products = $this->mainService->getProductByNote();
         $productBestSolds = $this->mainService->getProductBestSold();
-        return view('customer.main.index', compact('categories', 'products', 'productBestSolds'));
+
+        // 👉 Lấy 4 bài blog mới nhất
+        $blogs = Post::orderByDesc('id')->limit(4)->get();
+
+        return view('customer.main.index', compact('categories', 'products', 'productBestSolds', 'blogs'));
     }
 
     public function aboutUs(){
@@ -35,6 +40,4 @@ class MainController extends Controller
         $categories = $this->categoryService->getParent();
         return view('customer.main.contact', compact('categories'));
     }
-
-
 }

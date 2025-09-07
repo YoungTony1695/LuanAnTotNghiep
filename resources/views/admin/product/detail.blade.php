@@ -109,7 +109,7 @@
                     <div class="form-group">
                         <div class="row">
                             <div class="col-4 text-end">
-                                <label>Featured:</label>
+                                <label>Main Products:</label>
                             </div>
                             <div class="col-8">
                                 <div >{{note($product->featured)}}</div>
@@ -119,7 +119,7 @@
                     <div class="form-group">
                         <div class="row">
                             <div class="col-4 text-end">
-                                <label>Trending:</label>
+                                <label>Best Seller:</label>
                             </div>
                             <div class="col-8">
                                 <div >{{note($product->trending)}}</div>

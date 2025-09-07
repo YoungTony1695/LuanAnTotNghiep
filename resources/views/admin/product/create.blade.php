@@ -79,7 +79,7 @@
                             </div>
                             <div class="col-6">
                                 <div class="form-group">
-                                    <label for="featured">Featured</label>
+                                    <label for="featured">Main Products</label>
                                     <select name="featured" id="featured">
                                         <option value="0">No</option>
                                         <option value="1">Yes</option>
@@ -90,7 +90,7 @@
                         <div class="row">
                             <div class="col-6">
                                 <div class="form-group">
-                                    <label for="trending">Trending</label>
+                                    <label for="trending">Best Seller</label>
                                     <select name="trending" id="trending">
                                         <option value="0">No</option>
                                         <option value="1">Yes</option>

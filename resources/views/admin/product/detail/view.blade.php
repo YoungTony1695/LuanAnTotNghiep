@@ -7,7 +7,7 @@
     <div class="details details2">
         <div class="recentOrders">
             <div class="cardHeader">
-                <h2>Products Details List #{{$product->id}}</h2>
+                <h2>Products Detail List #{{$product->id}}</h2>
                 <a href="admin/product/{{$product->id}}/detail/create" class="btn btn2">
                     <span class="icon"><ion-icon name="add-circle-outline"></ion-icon></span>
                     <span class="title">Create New Product Detail</span>
@@ -19,7 +19,7 @@
                         <td>ID</td>
                         <td>Product Name</td>
                         <td>Color</td>
-                        <td>Size</td>
+                        <td>Tier</td>
                         <td>Quantity</td>
                         <td>Images</td>
                         <td>Action</td>

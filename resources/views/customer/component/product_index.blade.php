@@ -2,17 +2,17 @@
 <section class="product-section section-padding pt-0">
   <div class="my-container">
     <div class="section-heading text-center">
-      <h2 class="section-heading-title">New Products</h2>
+      <h2 class="section-heading-title">All Coffees</h2>
     </div>
     <!-- Nav tabs -->
     <ul class="product-tab nav justify-content-center">
       <li>
         <button class="product-tab-primary active" data-bs-toggle="tab" data-bs-target="#featured"
-          type="button">Featured</button>
+          type="button">Main Products </button>
       </li>
       <li>
         <button class="product-tab-primary" data-bs-toggle="tab" data-bs-target="#trending"
-          type="button">Trending</button>
+          type="button">Best Seller</button>
       </li>
       <li>
         <button class="product-tab-primary" data-bs-toggle="tab" data-bs-target="#newarrival" type="button">New
@@ -81,9 +81,9 @@
             <div class="banner-items-content position-absolute">
               <span class="banner-items-content-subtitle">Pick Your Items</span>
               <h2 class="banner-items-content-title">
-                Up to 25% Offer Order Now
+                Special Gifts
               </h2>
-              <span class="banner-items-content-link text-decoration-underline">Shop Now</span>
+              <span class="banner-items-content-link text-decoration-underline">Buy Now</span>
             </div>
           </a>
         </div>
@@ -95,9 +95,9 @@
             <div class="banner-items-content position-absolute">
               <span class="banner-items-content-subtitle">Special Offer</span>
               <h2 class="banner-items-content-title">
-                Up to 25% Offer Order Now
+                Up To 25% Offer
               </h2>
-              <span class="banner-items-content-link text-decoration-underline">Shop Now</span>
+              <span class="banner-items-content-link text-decoration-underline">Buy Now</span>
             </div>
           </a>
         </div>

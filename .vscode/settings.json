@@ -1,0 +1,5 @@
+{
+  "intelephense.environment.phpVersion": "8.2",
+  "intelephense.files.associations": ["*.php"],
+  "intelephense.diagnostics.run": "onType"
+}

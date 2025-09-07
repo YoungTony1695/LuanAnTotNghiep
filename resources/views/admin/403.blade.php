@@ -9,7 +9,7 @@
                 403 - ACCESS DENIED
             </div>
             <div class="subtitle" style="font-size: 20px">
-                Oops, You don't have permission to access this page.
+                 You don't have permission to access this page.
             </div>
         </div>
 
